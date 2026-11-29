@@ -4,6 +4,8 @@
 
 An end-to-end financial planning & analysis (FP&A) dashboard built in Power BI Desktop — from raw multi-currency Excel exports to an executive-ready decision tool covering P&L performance, budget variance, time intelligence, and working capital.
 
+**[▶ Open the live interactive dashboard]({{LIVE_LINK}})** · [Measure library](dax/measures.md) · [Data model](docs/data-model.md)
+
 ![Executive Summary](screenshots/01-executive-summary.png)
 
 ---
@@ -70,6 +72,14 @@ RETURN CALCULATE([Revenue YTD], DATEADD(DatesCapped, -1, YEAR))
 
 Like-for-like result: **−10.4%**. Same data, honest answer. This is the difference between rendering charts and doing financial analysis.
 
+The same anchor drives every comparison on the Executive Summary: gross margin is compared half-year to half-year (82.4% → 77.1%, −5.3 pts), and the 3-month moving average stops where the actuals stop instead of running flat into months with no data.
+
+### Plan and actuals on the same period
+The budget file carries "actual" figures for Q3 and Q4 2025 — quarters that end after the ledger closes on 30 June 2025. Summed as-is, they dilute the H1 2025 overspend from **+5.7%** to **+1.9%** and turn Sales from 6.5% over plan into 0.7% under. Budget, forecast and actual measures are capped at the reporting date, so every variance compares the same months.
+
+### Variance sign convention
+Departmental budgets are spending budgets, so spending above plan is **unfavorable**. Variance colors, card labels and waterfall sentiment all follow that rule: over plan = red, at or under plan = green.
+
 ### Aging anchored to the reporting date
 AR/AP aging buckets are calculated against the last transaction date in the data — not `TODAY()`. Using the real current date would flag every historical invoice as overdue and destroy the analysis. This mirrors standard "as of report date" accounting practice.
 
@@ -88,7 +98,7 @@ Organized into display folders for maintainability:
 |---|---|
 | **P&L** | Revenue, COGS, Gross Profit, Gross Margin %, OPEX, Net Income, Net Margin %, waterfall bridge value |
 | **Time Intelligence** | PY, YoY %, YTD, QTD, PYTD, YoY YTD %, MoM %, 3-month moving average |
-| **Budget vs Actual** | Budget, Forecast, Actual, Variance ($ and %), Forecast Variance |
+| **Budget vs Actual** | Budget, Forecast, Actual (capped at reporting date), Variance ($ and %), Forecast Variance, variance colors |
 | **Working Capital** | AR/AP Outstanding, AR/AP Overdue, Net Working Capital |
 | **Aging** | Current, 1–30, 31–60, 60+ buckets for both AR and AP |
 | **Expenses** | Total claims (net of rejections), approval rate |
@@ -103,10 +113,10 @@ Organized into display folders for maintainability:
 
 Reading the dashboard as an analyst would:
 
-- **Revenue is decelerating** — down 10.4% year over year on a like-for-like basis, with gross margin compressing 1.9 points
-- **But spending discipline holds** — actuals are 1.5% above plan overall, with Marketing (+4.9%) and Sales (+3.4%) driving the beat
-- **Sales flipped** — the strongest performer in 2024 (+8.2% vs plan) is the only department below plan in 2025 (−0.7%)
-- **Liquidity is the real risk** — $2.0M of $2.29M in receivables sits in the 60+ day bucket. Net working capital looks healthy at +$937K, but that number is only as good as the collections behind it
+- **Revenue is shrinking** — H1 2025 revenue is down 10.4% on H1 2024 ($381K vs $425K), and gross margin fell 5.3 points (82.4% → 77.1%)
+- **Spending is moving the other way** — departments ran 1.1% over budget in 2024; in H1 2025 the overspend widened to 5.7%. Five of six departments are over plan, led by Marketing (+12.4%) and Sales (+6.5%). Only Finance is under (−0.6%)
+- **The squeeze shows in the bottom line** — falling revenue plus rising overspend cut H1 net income by 32.4% year over year. Marketing and Sales are spending more while revenue falls, so the first question for leadership is what that extra spend is buying
+- **Liquidity is the real risk** — $2.0M of $2.29M in receivables (87%) is more than 60 days overdue. Net working capital looks healthy at +$937K, but only if those receivables are collected
 
 ---
 
@@ -123,6 +133,7 @@ No SQL, Python, or external tools required — the entire pipeline runs from Exc
 ```
 financial-fpa-dashboard/
 ├── README.md
+├── LICENSE
 ├── pbix/
 │   └── Financial_FPA_Dashboard.pbix
 ├── screenshots/
