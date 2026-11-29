@@ -4,7 +4,7 @@
 
 An end-to-end financial planning & analysis (FP&A) dashboard built in Power BI Desktop — from raw multi-currency Excel exports to an executive-ready decision tool covering P&L performance, budget variance, time intelligence, and working capital.
 
-📘 [Measure library](dax/measures.md) · 🗂️ [Data model](docs/data-model.md)
+📘 [Measure library](dax/measures.md) · 🗂️ [Data model](docs/data-model.md) · 🌐 [Arabic (RTL) version](arabic-version/)
 
 ![Executive Summary](screenshots/01-executive-summary.png)
 
@@ -146,6 +146,9 @@ financial-fpa-dashboard/
 │   └── measures.md          # Full measure definitions with business context
 ├── theme/
 │   └── FPA_Executive_Navy_Theme.json
+├── arabic-version/            # Fully Arabic (RTL) build of the same model
+│   ├── FPA_Dashboard_AR.pbix
+│   └── screenshots/
 └── docs/
     └── data-model.md        # Schema, relationships, design rationale
 ```
