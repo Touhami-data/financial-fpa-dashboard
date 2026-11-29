@@ -4,7 +4,7 @@
 
 An end-to-end financial planning & analysis (FP&A) dashboard built in Power BI Desktop — from raw multi-currency Excel exports to an executive-ready decision tool covering P&L performance, budget variance, time intelligence, and working capital.
 
-**[▶ Open the live interactive dashboard]({{LIVE_LINK}})** · [Measure library](dax/measures.md) · [Data model](docs/data-model.md)
+📘 [Measure library](dax/measures.md) · 🗂️ [Data model](docs/data-model.md)
 
 ![Executive Summary](screenshots/01-executive-summary.png)
 

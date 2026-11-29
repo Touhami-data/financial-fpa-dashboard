@@ -221,10 +221,7 @@ Plan, forecast and actual by department and quarter. All three are capped at the
 Total Budget =
 VAR MaxData = [Last Data Date]
 RETURN
-    CALCULATE (
-        SUM ( Fact_Budget[BudgetUSD] ),
-        KEEPFILTERS ( Fact_Budget[QuarterStartDate] <= MaxData )
-    )
+    CALCULATE ( SUM ( Fact_Budget[BudgetUSD] ), KEEPFILTERS ( Fact_Budget[QuarterStartDate] <= MaxData ) )
 ```
 
 ### Total Forecast
@@ -235,10 +232,7 @@ RETURN
 Total Forecast =
 VAR MaxData = [Last Data Date]
 RETURN
-    CALCULATE (
-        SUM ( Fact_Budget[ForecastUSD] ),
-        KEEPFILTERS ( Fact_Budget[QuarterStartDate] <= MaxData )
-    )
+    CALCULATE ( SUM ( Fact_Budget[ForecastUSD] ), KEEPFILTERS ( Fact_Budget[QuarterStartDate] <= MaxData ) )
 ```
 
 ### Total Actual
@@ -249,10 +243,7 @@ RETURN
 Total Actual =
 VAR MaxData = [Last Data Date]
 RETURN
-    CALCULATE (
-        SUM ( Fact_Budget[ActualUSD] ),
-        KEEPFILTERS ( Fact_Budget[QuarterStartDate] <= MaxData )
-    )
+    CALCULATE ( SUM ( Fact_Budget[ActualUSD] ), KEEPFILTERS ( Fact_Budget[QuarterStartDate] <= MaxData ) )
 ```
 
 ### Budget Variance
@@ -289,17 +280,6 @@ Forecast Variance =
 ```dax
 Forecast Variance % =
 DIVIDE([Forecast Variance], [Total Forecast])
-```
-
-### Forecast Variance Color
-
-*Table:* `Fact_Budget` — Same color logic as Variance Color, for the actual-vs-forecast card.
-
-```dax
-Forecast Variance Color =
-VAR V = [Forecast Variance]
-RETURN
-    IF ( ISBLANK ( V ), BLANK (), IF ( V <= 0, "#2E9E6B", "#D64550" ) )
 ```
 
 ---
@@ -598,4 +578,15 @@ VAR GMNow = [Gross Margin %]
 VAR GMPY = CALCULATE([Gross Margin %], DATEADD(DatesCapped, -1, YEAR))
 RETURN
     IF(ISBLANK(GMPY), BLANK(), GMNow - GMPY)
+```
+
+### Forecast Variance Color
+
+*Table:* `Fact_Budget` — Same color logic as Variance Color, for the actual-vs-forecast card.
+
+```dax
+Forecast Variance Color =
+VAR V = [Forecast Variance]
+RETURN
+    IF ( ISBLANK ( V ), BLANK (), IF ( V <= 0, "#2E9E6B", "#D64550" ) )
 ```
