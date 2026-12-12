@@ -1,12 +1,23 @@
 # Corporate Financial Performance & Budget Variance Dashboard
 
-**Power BI | FP&A Analytics | Star Schema | 40+ DAX Measures**
+**Power BI | FP&A Analytics | Star Schema | 49 DAX Measures | English + Arabic (RTL)**
 
 An end-to-end financial planning & analysis (FP&A) dashboard built in Power BI Desktop — from raw multi-currency Excel exports to an executive-ready decision tool covering P&L performance, budget variance, time intelligence, and working capital.
 
-📘 [Measure library](dax/measures.md) · 🗂️ [Data model](docs/data-model.md) · 🌐 [Arabic (RTL) version](arabic-version/)
+📘 [Measure library](dax/measures.md) · 🗂️ [Data model](docs/data-model.md) · 🌐 [Arabic (RTL) version](arabic-version/) · ✉️ [Contact](#work-with-me)
 
 ![Executive Summary](screenshots/01-executive-summary.png)
+
+### At a glance
+
+| | |
+|---|---|
+| **Pages** | Executive Summary · Budget vs Actual · Trends & Time Intelligence · Working Capital (+ invoice drillthrough) |
+| **Model** | Star schema: 5 fact tables, 6 conformed dimensions, one marked date table, single-direction filters |
+| **Measures** | 49 DAX measures in 8 display folders, each documented with its business purpose |
+| **Data prep** | 5 source currencies normalized to USD in Power Query, one `DataFolder` parameter to repoint sources |
+| **Finance logic** | Like-for-like YoY, plan and actuals capped at the reporting date, aging as of report date, spending-budget sign convention |
+| **Languages** | Full English build and a fully localized Arabic (RTL) build of the same model |
 
 ---
 
@@ -90,7 +101,7 @@ A field parameter lets the user swap the analyzed metric (Revenue → Gross Prof
 
 ---
 
-## Measure library (40+)
+## Measure library (49)
 
 Organized into display folders for maintainability:
 
@@ -124,7 +135,17 @@ Reading the dashboard as an analyst would:
 
 **Power BI Desktop** · **DAX** · **Power Query (M)** · Data modeling · Custom JSON theme
 
-No SQL, Python, or external tools required — the entire pipeline runs from Excel source files inside Power BI.
+The whole pipeline, from Excel exports to the report, runs inside Power BI Desktop with no external dependencies, so a client team can maintain it with the tools they already have.
+
+---
+
+## Open it yourself
+
+1. Install [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (free, Windows).
+2. Download [`pbix/Financial_FPA_Dashboard.pbix`](pbix/Financial_FPA_Dashboard.pbix), or the Arabic build [`arabic-version/FPA_Dashboard_AR.pbix`](arabic-version/FPA_Dashboard_AR.pbix).
+3. Open it. The data is already loaded in the file, so every page, slicer and drillthrough works without a refresh.
+
+The source Excel files are not included. To refresh against your own exports, point the `DataFolder` parameter in Power Query to their folder.
 
 ---
 
@@ -161,10 +182,16 @@ Synthetic finance & accounting sample data (5 Excel files, ~4,750 rows) covering
 
 ---
 
-## About
+## Work with me
 
-Built by **Radouene Touhami** — Power BI analyst specializing in financial reporting and e-commerce analytics.
+Built by **Radouene Touhami**, a Power BI analyst specializing in financial reporting and FP&A, working in English and Arabic.
 
-Microsoft Power BI Data Analyst · IBM BI Analyst · Google Data Analytics
+I take on remote contract work for BI agencies and finance teams, including white-label delivery under your brand:
 
-📧 admiral23026@gmail.com
+- Management packs and P&L, budget vs actual and forecast reporting in Power BI
+- Data models and DAX measures that finance reviewers can trust
+- Arabic (RTL) and bilingual reports for clients in the Gulf and North Africa
+
+Professional certificates: Microsoft Power BI Data Analyst (Coursera) · IBM BI Analyst · Google Data Analytics
+
+📧 touhamiradouene@gmail.com
